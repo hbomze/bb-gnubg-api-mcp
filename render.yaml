@@ -1,0 +1,17 @@
+services:
+  - type: web
+    runtime: docker
+    name: bb-gnubg-mcp
+    plan: starter
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: MCP_TRANSPORT
+        value: http
+      - key: PORT
+        value: "10000"
+      - key: API_KEY
+        sync: false
